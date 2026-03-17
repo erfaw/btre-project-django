@@ -11,6 +11,8 @@ __pycache__/
 .lnk
 **.lnk
 **/.lnk
+/media
+/static
 
 # from github
 # Byte-compiled / optimized / DLL files
