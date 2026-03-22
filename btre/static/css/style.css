@@ -37,7 +37,11 @@ img {
     background: rgba(51, 51, 51, 0.8); }
 
 #services {
-  background: url(../img/building.jpg) no-repeat top center fixed/cover;
+  background-image: url(../img/building.jpg);
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: fixed/cover;
+  position: relative;
   min-height: 300px;
   position: relative;
   overflow: hidden; }
@@ -51,7 +55,10 @@ img {
     background: rgba(32, 134, 107, 0.8); }
 
 #showcase-inner {
-  background: url(../img/building.jpg) no-repeat top center fixed/cover;
+  background-image: url(../img/building.jpg);
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: fixed/cover;
   position: relative;
   overflow: hidden;
   min-height: 200px; }
