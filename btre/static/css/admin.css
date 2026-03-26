@@ -1,0 +1,12 @@
+#head {
+    margin-bottom: 0px;
+    color: #fff;
+}
+
+#header {
+    background-color: #10284e;
+}
+
+.theme-toggle svg.theme-icon-when-auto, .theme-toggle svg.theme-icon-when-dark, .theme-toggle svg.theme-icon-when-light {
+    color: #10284e;
+}
