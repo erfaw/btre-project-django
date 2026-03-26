@@ -18,3 +18,14 @@ background: #20866bcc;
 #content > h1 {
     display: none;
 }
+
+div.breadcrumbs {
+    background-color: #30caa0;
+    color: #10284e;
+}
+
+div.breadcrumbs a {
+    color: #10284e;
+    text-decoration: none!important;
+}
+
