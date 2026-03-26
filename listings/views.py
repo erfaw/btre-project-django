@@ -4,7 +4,7 @@ from listings.models import Listing
 
 def listings(request):
     listings = Listing.objects.all()
-    paginator = Paginator(listings, 2)
+    paginator = Paginator(listings, 6)
 
     page = request.GET.get('page')
     page_listings = paginator.get_page(page)
