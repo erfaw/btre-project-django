@@ -14,3 +14,7 @@
 .module h2, .module caption, .inline-group h2 {
 background: #20866bcc;
 }
+
+#content > h1 {
+    display: none;
+}
