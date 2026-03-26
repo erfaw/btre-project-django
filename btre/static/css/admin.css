@@ -10,3 +10,7 @@
 .theme-toggle svg.theme-icon-when-auto, .theme-toggle svg.theme-icon-when-dark, .theme-toggle svg.theme-icon-when-light {
     color: #10284e;
 }
+
+.module h2, .module caption, .inline-group h2 {
+background: #20866bcc;
+}
