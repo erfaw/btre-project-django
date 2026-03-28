@@ -24,9 +24,12 @@ def listing(request, listing_id):
 
 
 def search(request):
+    # TODO: search and fetch data from db based on query params
+    listings = Listing.objects.order_by('-list_date')
     context = {
         'price_choices': price_choices,
         'state_choices': state_choices,
         'bedroom_choices': bedroom_choices,
+        'listings': listings,
     }
     return render(request, 'listings/search.html', context)
