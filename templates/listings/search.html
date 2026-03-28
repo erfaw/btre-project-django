@@ -26,7 +26,13 @@
             <select name="state" class="form-control">
                 <option selected="true" disabled="disabled">State (All)</option>
                 {% for key, val in state_choices.items %}
-                    <option value="{{ key }}">{{ val }}</option>
+                    <option
+                        {% if state %}
+                            {% if state == key %}
+                                selected="true"
+                            {% endif %}
+                        {% endif %}
+                        value="{{ key }}">{{ val }}</option>
                 {% endfor %}
             </select>
             </div>
