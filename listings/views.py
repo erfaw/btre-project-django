@@ -31,6 +31,11 @@ def search(request):
         if keywords:
             listings = listings.filter(description__icontains= keywords)
 
+    if 'city' in request.GET:
+        city = request.GET['city']
+        if city:
+            listings = listings.filter(city__icontains= city)
+
     context = {
         'price_choices': price_choices,
         'state_choices': state_choices,
