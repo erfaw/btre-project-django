@@ -41,6 +41,11 @@ def search(request):
         if state:
             listings = listings.filter(state__iexact= state)
 
+    if 'bedrooms' in request.GET:
+        bedrooms = request.GET['bedrooms']
+        if bedrooms:
+            listings = listings.filter(bedrooms__lte= bedrooms)
+
     context = {
         'price_choices': price_choices,
         'state_choices': state_choices,
