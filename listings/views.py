@@ -65,7 +65,7 @@ def search(request):
         'price_choices': price_choices,
         'state_choices': state_choices,
         'bedroom_choices': bedroom_choices,
-        'listings': listings,
+        'listings': listings, # TODO : maybe there was a better way to send these fields
         'keywords': keywords,
         'city': city,
         'state': state,
