@@ -3,7 +3,7 @@ from django.http import HttpResponse
 from listings.models import Listing
 
 def index(request): 
-    latest_listings = Listing.objects.order_by('-list_date')[:2]
+    latest_listings = Listing.objects.order_by('-list_date')[:3]
     context = {
         'latest_listings': latest_listings,
     }
