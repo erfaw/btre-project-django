@@ -57,5 +57,6 @@ def search(request):
         'bedroom_choices': bedroom_choices,
         'listings': listings,
         'keywords': keywords,
+        'city': city,
     }
     return render(request, 'listings/search.html', context)
