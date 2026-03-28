@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from listings.models import Listing
 
@@ -15,7 +15,7 @@ def listings(request):
 
 
 def listing(request, listing_id):
-    listing_to_show = Listing.objects.get(id= listing_id)
+    listing_to_show = get_object_or_404(Listing, pk= listing_id)
     context = {
         'listing': listing_to_show,
     }
