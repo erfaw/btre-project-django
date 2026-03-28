@@ -12,7 +12,9 @@ def index(request):
 
 def about(request):
     realtors = Realtor.objects.all()
+    best_seller = realtors.filter(is_mvp= True).first()
     context = {
-        'realtors': realtors,
+        "realtors": realtors,
+        "best_seller": best_seller,
     }
-    return render(request, 'pages/about.html', context)
+    return render(request, "pages/about.html", context)
