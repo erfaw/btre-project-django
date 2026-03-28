@@ -24,8 +24,13 @@ def listing(request, listing_id):
 
 
 def search(request):
-    # TODO: search and fetch data from db based on query params
     listings = Listing.objects.order_by('-list_date')
+
+    if 'keywords' in request.GET:
+        keywords = request.GET['keywords']
+        if keywords:
+            listings = listings.filter(description__icontains= keywords)
+
     context = {
         'price_choices': price_choices,
         'state_choices': state_choices,
