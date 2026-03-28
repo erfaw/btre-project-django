@@ -13,6 +13,7 @@ __pycache__/
 **/.lnk
 /media
 /static
+.vscode
 
 # from github
 # Byte-compiled / optimized / DLL files
