@@ -15,7 +15,11 @@ def listings(request):
 
 
 def listing(request, listing_id):
-    return render(request, 'listings/listing.html', {"listing_id": listing_id})
+    listing_to_show = Listing.objects.get(id= listing_id)
+    context = {
+        'listing': listing_to_show,
+    }
+    return render(request, 'listings/listing.html', context)
 
 
 def search(request):
