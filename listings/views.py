@@ -36,6 +36,11 @@ def search(request):
         if city:
             listings = listings.filter(city__icontains= city)
 
+    if 'state' in request.GET:
+        state = request.GET['state']
+        if state:
+            listings = listings.filter(state__iexact= state)
+
     context = {
         'price_choices': price_choices,
         'state_choices': state_choices,
