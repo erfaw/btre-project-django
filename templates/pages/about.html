@@ -30,16 +30,18 @@
                 commodi id libero eveniet harum perferendis laborum molestias quia.</p>
             </div>
             <div class="col-md-4">
-            <div class="card">
-                <img class="card-img-top" src=" {{ best_seller.photo.url }} " alt="Seller of the month <{{ best_seller.name }}>">
-                <div class="card-body">
-                <h5 class="card-title">Seller Of The Month</h5>
-                <h6 class="text-secondary">{{ best_seller.name }}</h6>
-                <p class="card-text">
-                    {{ best_seller.description }}
-                </p>
-                </div>
-            </div>
+                {% if best_seller %}
+                    <div class="card">
+                        <img class="card-img-top" src=" {{ best_seller.photo.url }} " alt="Seller of the month <{{ best_seller.name }}>">
+                        <div class="card-body">
+                            <h5 class="card-title">Seller Of The Month</h5>
+                            <h6 class="text-secondary">{{ best_seller.name }}</h6>
+                            <p class="card-text">
+                                {{ best_seller.description }}
+                            </p>
+                        </div>
+                    </div>
+                {% endif %}
             </div>
         </div>
         </div>
