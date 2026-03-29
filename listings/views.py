@@ -30,36 +30,26 @@ def search(request):
         keywords = request.GET['keywords']
         if keywords:
             listings = listings.filter(description__icontains= keywords)
-    else: 
-        keywords = None
 
     if 'city' in request.GET:
         city = request.GET['city']
         if city:
             listings = listings.filter(city__icontains= city)
-    else: 
-        city = None
 
     if 'state' in request.GET:
         state = request.GET['state']
         if state:
             listings = listings.filter(state__iexact= state)
-    else: 
-        state = None
 
     if 'bedrooms' in request.GET:
         bedrooms = request.GET['bedrooms']
         if bedrooms:
             listings = listings.filter(bedrooms__lte= bedrooms)
-    else: 
-        bedrooms = None
 
     if 'price' in request.GET:
         price = request.GET['price']
         if price:
             listings = listings.filter(price__lte= price)
-    else: 
-        price = None
 
     context = {
         'price_choices': price_choices,
