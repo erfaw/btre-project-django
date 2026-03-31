@@ -18,7 +18,10 @@ def register(request):
             if User.objects.filter(email==email).exists():
                 messages.error(request, "This email was taken already!")
             else: 
-                pass
+                if User.objects.filter(username==username).exists():
+                    messages.error(request, "This username was taken already!")
+                else: 
+                    pass
         else:
             messages.error(request, "Passwords doesn't match!", 'danger')
 
