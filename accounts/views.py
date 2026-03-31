@@ -23,7 +23,16 @@ def register(request):
                     messages.error(request, "This username was taken already!", 'danger')
                     redirect('register')
                 else: 
-                    pass
+                    new_user = User.objects.create_user(
+                        username,
+                        email,
+                        password,
+                        first_name= first_name,
+                        last_name= last_name
+                    )
+                    new_user.save()
+                    messages.success(request, "You are successfully registered! can login now.")
+                    return redirect('login')
         else:
             messages.error(request, "Passwords doesn't match!", 'danger')
 
