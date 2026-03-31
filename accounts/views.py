@@ -6,7 +6,15 @@ def login(request):
 
 def register(request):
     if request.method == "POST":
-        messages.error(request, 'Testing Errors :)', 'danger',)
+        register_form_input = {
+            "first_name": request.POST['first_name'],
+            "last_name": request.POST['last_name'],
+            "username": request.POST['username'],
+            "email": request.POST['email'],
+            "password": request.POST['password'],
+            "password2": request.POST['password2'],
+        }
+        # messages.error(request, 'Testing Errors :)', 'danger',)
         return redirect('register')
     else: 
         return render(request, 'accounts/register.html') 
