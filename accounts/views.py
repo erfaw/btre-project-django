@@ -12,6 +12,12 @@ def register(request):
         email= request.POST['email']
         password= request.POST['password']
         password2= request.POST['password2']
+
+        if password == password2:
+            pass
+        else:
+            messages.error(request, "Passwords doesn't match!", 'danger')
+
         # messages.error(request, 'Testing Errors :)', 'danger',)
         return redirect('register')
     else: 
