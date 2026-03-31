@@ -17,11 +17,11 @@ def register(request):
         if password == password2:
             if User.objects.filter(email=email).exists():
                 messages.error(request, "This email was taken already!", 'danger')
-                redirect('register')
+                return redirect('register')
             else: 
                 if User.objects.filter(username=username).exists():
                     messages.error(request, "This username was taken already!", 'danger')
-                    redirect('register')
+                    return redirect('register')
                 else: 
                     new_user = User.objects.create_user(
                         username,
@@ -35,9 +35,7 @@ def register(request):
                     return redirect('login')
         else:
             messages.error(request, "Passwords doesn't match!", 'danger')
-
-        # messages.error(request, 'Testing Errors :)', 'danger',)
-        return redirect('register')
+            return redirect('register')
     else: 
         return render(request, 'accounts/register.html') 
 
