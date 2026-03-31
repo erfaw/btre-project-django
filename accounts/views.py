@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
+from django.contrib.auth.models import User
 
 def login(request):
     return render(request, 'accounts/login.html') 
@@ -14,7 +15,10 @@ def register(request):
         password2= request.POST['password2']
 
         if password == password2:
-            pass
+            if User.objects.filter(email==email).exists():
+                messages.error(request, "This email was taken already!")
+            else: 
+                pass
         else:
             messages.error(request, "Passwords doesn't match!", 'danger')
 
