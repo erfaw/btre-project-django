@@ -16,11 +16,11 @@ def register(request):
 
         if password == password2:
             if User.objects.filter(email=email).exists():
-                messages.error(request, "This email was taken already!")
+                messages.error(request, "This email was taken already!", 'danger')
                 redirect('register')
             else: 
                 if User.objects.filter(username=username).exists():
-                    messages.error(request, "This username was taken already!")
+                    messages.error(request, "This username was taken already!", 'danger')
                     redirect('register')
                 else: 
                     pass
