@@ -1,10 +1,20 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.contrib.auth.models import User
+from django.contrib import auth
 
 def login(request):
     if request.method == 'POST':
-        pass
+        username = request.POST['username']
+        password = request.POST['password']
+        user = auth.authenticate(request, username= username, password= password)
+        if user != None:
+            auth.login(request, user)
+            messages.success(request, 'You are Logged in')
+            return redirect('dashboard')
+        else: 
+            messages.error(request, "Invalid Credentials!", 'danger')
+            return redirect('login')
     else: 
         return render(request, 'accounts/login.html') 
 
