@@ -58,4 +58,5 @@ def dashboard(request):
 def logout(request):
     if request.method == "POST":
         auth.logout(request)
+        messages.info(request, 'User logged out.')
         return redirect('login')
