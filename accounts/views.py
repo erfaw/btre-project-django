@@ -3,7 +3,10 @@ from django.contrib import messages
 from django.contrib.auth.models import User
 
 def login(request):
-    return render(request, 'accounts/login.html') 
+    if request.method == 'POST':
+        pass
+    else: 
+        return render(request, 'accounts/login.html') 
 
 def register(request):
     if request.method == "POST":
