@@ -169,7 +169,8 @@
         </button>
     </div>
     <div class="modal-body">
-        <form>
+        <form method="POST" action="{% url 'contact' %}" >
+            {% csrf_token %}
             <div class="form-group">
                 <label for="property_name" class="col-form-label">Property:</label>
                 <input type="text" name="listing" class="form-control" value="{{ listing.title }}" disabled>
