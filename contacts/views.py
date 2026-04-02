@@ -1,6 +1,8 @@
-from django.shortcuts import render
-from django.http import HttpResponse
+from django.shortcuts import render, redirect
+from django.contrib import messages
 
 def contact(request):
     if request.method == 'POST': 
-        return HttpResponse('<h1>IT WORKS</h1>') 
+        listing_id = request.POST['listing_id']
+        messages.warning(request, 'Test Message')
+        return redirect('listing', listing_id=listing_id ) 
