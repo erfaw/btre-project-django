@@ -5,6 +5,7 @@ def contact(request):
     if request.method == 'POST': 
         user_id = request.POST['user_id']
         listing_id = request.POST['listing_id']
+        listing_title = request.POST['listing_title']
         realtor_email = request.POST['realtor_email']
         name = request.POST['name']
         email = request.POST['email']
