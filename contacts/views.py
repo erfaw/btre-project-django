@@ -7,6 +7,8 @@ from listings.models import Listing
 def contact(request):
     if request.method == 'POST': 
         user_id = request.POST['user_id']
+        if user_id == '0': 
+            user_id = None
         listing_id = request.POST['listing_id']
         listing_title = request.POST['listing_title']
         realtor_email = request.POST['realtor_email'] # suppose to send and email here for realtor
