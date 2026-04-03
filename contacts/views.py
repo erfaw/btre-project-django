@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from contacts.models import Contact
+from listings.models import Listing
 # from django.core.mail import send_mail
 
 def contact(request):
@@ -20,9 +21,10 @@ def contact(request):
                 messages.error(request, 'You have already made an inquiry for this listing', 'danger')
                 return redirect('listing', listing_id=listing_id )
 
+        listing= Listing.objects.get(pk= listing_id)
+
         new_contact = Contact.objects.create(
-            listing= listing_title,
-            listing_id= listing_id,
+            listing= listing,
             name= name,
             email= email,
             phone= phone,
