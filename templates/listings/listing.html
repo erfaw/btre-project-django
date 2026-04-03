@@ -183,6 +183,7 @@
             <input type="hidden" name="realtor_email" value="{{ listing.realtor.email }}">
             
             <div class="form-group">
+                <!-- just for showing and not used in view, because of MultiValueDictKeyError, idk why... -->
                 <label for="property_name" class="col-form-label">Property:</label>
                 <input type="text" name="listing" class="form-control" value="{{ listing.title }}" disabled>
             </div>
