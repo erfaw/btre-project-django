@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from contacts.models import Contact
+# from django.core.mail import send_mail
 
 def contact(request):
     if request.method == 'POST': 
@@ -29,6 +30,14 @@ def contact(request):
             user_id= user_id,
         )
         new_contact.save()
+
+        # send_mail(
+        #     'Property Listing Inquiry',
+        #     f'There has been an inquiry for {listing_title}. Sign into the admin panel for more info',
+        #     'erfawn.h@gmail.com',
+        #     [realtor_email, 'erfawn.h@gmail.com'],
+        #     fail_silently= False
+        # )
 
         messages.success(request, 'Your request has been submitted, a realtor will get back to you soon')
         return redirect('listing', listing_id=listing_id ) 
