@@ -13,6 +13,12 @@ def contact(request):
         phone = request.POST['phone']
         message = request.POST['message']
 
+        if request.user.is_authenticated:
+            has_contacted = Contact.objects.filter(listing_id= listing_id, user_id= user_id).exists()
+            if has_contacted:
+                messages.error(request, 'You have already made an inquiry for this listing', 'danger')
+                return redirect('listing', listing_id=listing_id )
+
         new_contact = Contact.objects.create(
             listing= listing_title,
             listing_id= listing_id,
