@@ -45,7 +45,10 @@
                                     <th scope="col">#</th>
                                     <th scope="col">Property</th>
                                     <th scope="col">Price</th>
+                                    <th scope="col">City</th>
+                                    <th scope="col">State</th>
                                     <th scope="col">Realtor</th>
+                                    <th scope="col">Submit Date</th>
                                     <th></th>
                                 </tr>
                             </thead>
@@ -55,7 +58,10 @@
                                         <td>{{ contact.pk }}</td>
                                         <td>{{ contact.listing.title }}</td>
                                         <td>{{ contact.listing.price|intcomma }}</td>
+                                        <td>{{ contact.listing.city }}</td>
+                                        <td>{{ contact.listing.state }}</td>
                                         <td>{{ contact.listing.realtor.name }}</td>
+                                        <td>{{ contact.contact_date }}</td>
                                         <td>
                                             <a class="btn btn-light" href="{% url 'listing' contact.listing.pk %}">View Listing</a>
                                         </td>
