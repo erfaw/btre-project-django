@@ -1,5 +1,7 @@
 {% extends '../base.html' %}
 
+{% load humanize %}
+
 {% block title %} | Dashboard {% endblock %}
 
 {% block content %}
@@ -42,6 +44,7 @@
                                 <tr>
                                     <th scope="col">#</th>
                                     <th scope="col">Property</th>
+                                    <th scope="col">Price</th>
                                     <th scope="col">Realtor</th>
                                     <th></th>
                                 </tr>
@@ -51,6 +54,7 @@
                                     <tr>
                                         <td>{{ contact.pk }}</td>
                                         <td>{{ contact.listing.title }}</td>
+                                        <td>{{ contact.listing.price|intcomma }}</td>
                                         <td>{{ contact.listing.realtor.name }}</td>
                                         <td>
                                             <a class="btn btn-light" href="{% url 'listing' contact.listing.pk %}">View Listing</a>
