@@ -42,6 +42,7 @@
                                 <tr>
                                     <th scope="col">#</th>
                                     <th scope="col">Property</th>
+                                    <th scope="col">Realtor</th>
                                     <th></th>
                                 </tr>
                             </thead>
@@ -50,6 +51,7 @@
                                     <tr>
                                         <td>{{ contact.pk }}</td>
                                         <td>{{ contact.listing.title }}</td>
+                                        <td>{{ contact.listing.realtor.name }}</td>
                                         <td>
                                             <a class="btn btn-light" href="{% url 'listing' contact.listing.pk %}">View Listing</a>
                                         </td>
