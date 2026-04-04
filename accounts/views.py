@@ -53,7 +53,12 @@ def register(request):
         return render(request, 'accounts/register.html') 
 
 def dashboard(request):
-    return render(request, 'accounts/dashboard.html') 
+    user = User.objects.get(pk= request.user.id)
+    user_contacts = user.contacts.order_by('-contact_date')
+    context = {
+        'contacts': user_contacts,
+    }
+    return render(request, 'accounts/dashboard.html', context) 
 
 def logout(request):
     if request.method == "POST":
