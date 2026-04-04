@@ -37,22 +37,28 @@
                     <h2>Welcome {{ user.first_name|title }} {{ user.last_name|title }} ({{ user.username }})</h2>
                     <p>Here are the property listings that you have inquired about</p>
                     <table class="table">
-                        <thead>
-                            <tr>
-                                <th scope="col">#</th>
-                                <th scope="col">Property</th>
-                                <th></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>22</td>
-                                <td>45 Drivewood Circle</td>
-                                <td>
-                                    <a class="btn btn-light" href="#">View Listing</a>
-                                </td>
-                            </tr>
-                        </tbody>
+                        {% if contacts %}
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Property</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for contact in contacts %}
+                                    <tr>
+                                        <td>{{ contact.pk }}</td>
+                                        <td>{{ contact.listing.title }}</td>
+                                        <td>
+                                            <a class="btn btn-light" href="{% url 'listing' contact.listing.pk %}">View Listing</a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        {% else %}
+                            <h1>There is no inquiry submitted yet.</h1>
+                        {% endif %}
                     </table>
                 </div>
             </div>
