@@ -10,10 +10,10 @@ def login(request):
         user = auth.authenticate(request, username= username, password= password)
         if user != None:
             auth.login(request, user)
-            messages.success(request, 'You are Logged in')
+            messages.success(request, 'شما وارد شدید')
             return redirect('dashboard')
         else: 
-            messages.error(request, "Invalid Credentials!", 'danger')
+            messages.error(request, "اطلاعات نامعتبر", 'danger')
             return redirect('login')
     else: 
         return render(request, 'accounts/login.html') 
@@ -29,11 +29,11 @@ def register(request):
 
         if password == password2:
             if User.objects.filter(email=email).exists():
-                messages.error(request, "This email was taken already!", 'danger')
+                messages.error(request, "یک حساب در حال حاضر با این ایمیل، ساخته شده است", 'danger')
                 return redirect('register')
             else: 
                 if User.objects.filter(username=username).exists():
-                    messages.error(request, "This username was taken already!", 'danger')
+                    messages.error(request, "نام کاربری در دسترس نیست", 'danger')
                     return redirect('register')
                 else: 
                     new_user = User.objects.create_user(
@@ -44,10 +44,10 @@ def register(request):
                         last_name= last_name
                     )
                     new_user.save()
-                    messages.success(request, "You are successfully registered! can login now.")
+                    messages.success(request, "ثبت نام با موفقیت انجام شد. حالا میتوانید وارد شوید")
                     return redirect('login')
         else:
-            messages.error(request, "Passwords doesn't match!", 'danger')
+            messages.error(request, "رمزعبور اشتباه است", 'danger')
             return redirect('register')
     else: 
         return render(request, 'accounts/register.html') 
@@ -63,5 +63,5 @@ def dashboard(request):
 def logout(request):
     if request.method == "POST":
         auth.logout(request)
-        messages.info(request, 'User logged out.')
+        messages.info(request, 'کاربر خارج شد')
         return redirect('login')

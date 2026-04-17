@@ -3,7 +3,7 @@
 {% load static %}
 {% load humanize %}
 
-{% block title %} | Search Listings {% endblock %}
+{% block title %} | جستجو {% endblock %}
 
 {% block content %}
 <section id="showcase-inner" class="showcase-search text-white py-5">
@@ -15,18 +15,18 @@
         <div class="form-row">
             <div class="col-md-4 mb-3">
             <label class="sr-only">Keywords</label>
-            <input type="text" name="keywords" class="form-control" placeholder="Keyword (Pool, Garage, etc)" value="{{ values.keywords }}">
+            <input type="text" name="keywords" class="form-control" placeholder="کلیدواژه (مثل: گاراژ، حیاط، استخر و ...)" value="{{ values.keywords }}">
             </div>
 
             <div class="col-md-4 mb-3">
             <label class="sr-only">City</label>
-            <input type="text" name="city" class="form-control" placeholder="City" value="{{ values.city }}">
+            <input type="text" name="city" class="form-control" placeholder="شهر" value="{{ values.city }}">
             </div>
 
             <div class="col-md-4 mb-3">
             <label class="sr-only">State</label>
             <select name="state" class="form-control">
-                <option selected="true">State (All)</option>
+                <option selected="true">استان (همه)</option>
                 {% for key, val in state_choices.items %}
                     <option
                         {% if values.state %}
@@ -44,7 +44,7 @@
             <div class="col-md-6 mb-3">
             <label class="sr-only">Bedrooms</label>
             <select name="bedrooms" class="form-control">
-                <option selected="true" disabled="disabled">Bedrooms (All)</option>
+                <option selected="true" disabled="disabled">اتاق ها (همه)</option>
                 {% for key, val in bedroom_choices.items %}
                     <option 
                         {% if values.bedrooms %}
@@ -58,7 +58,7 @@
             </div>
             <div class="col-md-6 mb-3">
             <select name="price" class="form-control" id="type">
-                <option selected="true" disabled="disabled">Max Price (Any)</option>
+                <option selected="true" disabled="disabled">حداکثرِ قیمت (بدونِ سقف)</option>
                 {% for key, val in price_choices.items %}
                     <option 
                         {% if values.price %}
@@ -71,7 +71,7 @@
             </select>
             </div>
         </div>
-        <button class="btn btn-secondary btn-block mt-4" type="submit">Submit form</button>
+        <button class="btn btn-secondary btn-block mt-4" type="submit">ثبت</button>
         </form>
     </div>
     </div>
@@ -85,12 +85,12 @@
     <ol class="breadcrumb">
         <li class="breadcrumb-item">
         <a href=" {% url 'index' %} ">
-            <i class="fas fa-home"></i> Home</a>
+            <i class="fas fa-home"></i> خانه</a>
         </li>
         <li class="breadcrumb-item">
-        <a href=" {% url 'listings' %} ">Browse Listings</a>
+        <a href=" {% url 'listings' %} ">جستجو در موارد</a>
         </li>
-        <li class="breadcrumb-item active"> Search Results</li>
+        <li class="breadcrumb-item active"> نتایج</li>
     </ol>
     </nav>
 </div>
@@ -118,16 +118,16 @@
                         </div>
                         <hr>
                         <div class="row py-2 text-secondary">
-                        <div class="col-6">
-                            <i class="fas fa-th-large"></i> Sqft: {{ listing.sqft}}</div>
-                        <div class="col-6">
-                            <i class="fas fa-car"></i> Garage: {{ listing.garage }}</div>
+                        <div class="col-6" dir="rtl">
+                            <i class="fas fa-th-large"></i> زیربنا: {{ listing.sqft}}</div>
+                        <div class="col-6" dir="rtl">
+                            <i class="fas fa-car"></i> گاراژ: {{ listing.garage }}</div>
                         </div>
                         <div class="row py-2 text-secondary">
-                        <div class="col-6">
-                            <i class="fas fa-bed"></i> Bedrooms: {{ listing.bedrooms }}</div>
-                        <div class="col-6">
-                            <i class="fas fa-bath"></i> Bathrooms: {{ listing.bathrooms }}</div>
+                        <div class="col-6" dir="rtl">
+                            <i class="fas fa-bed"></i> اتاق خواب: {{ listing.bedrooms }}</div>
+                        <div class="col-6" dir="rtl">
+                            <i class="fas fa-bath"></i> سرویس بهداشتی: {{ listing.bathrooms }}</div>
                         </div>
                         <hr>
                         <div class="row py-2 text-secondary">
@@ -139,14 +139,14 @@
                             <i class="fas fa-clock"></i> {{ listing.list_date | timesince }}</div>
                         </div>
                         <hr>
-                        <a href=" {% url 'listing' listing.id %} " class="btn btn-primary btn-block">More Info</a>
+                        <a href=" {% url 'listing' listing.id %} " class="btn btn-primary btn-block">اطلاعات بیشتر</a>
                     </div>
                     </div>
                 </div>
             {% endfor %}
         {% else %}
-            <h1 class="col-12">
-                No listing Available
+            <h1 class="col-12" dir="rtl">
+                موردی جهت نمایش وجود ندارد!
             </h1>
         {% endif %}
     </div>

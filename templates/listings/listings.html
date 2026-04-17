@@ -3,14 +3,14 @@
 {% load static %}
 {% load humanize %}
 
-{% block title %} | Browse Listings {% endblock %}
+{% block title %} | موارد لیست شده {% endblock %}
 
 {% block content %}
 <section id="showcase-inner" class="py-5 text-white">
 <div class="container">
     <div class="row text-center">
     <div class="col-md-12">
-        <h1 class="display-4">Browse Our Properties</h1>
+        <h1 class="display-4">املاکِ در دسترس را برسی کنید</h1>
         <p class="lead">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Sunt, pariatur!</p>
     </div>
     </div>
@@ -24,9 +24,9 @@
     <ol class="breadcrumb">
         <li class="breadcrumb-item">
         <a href="{% url 'index' %}">
-            <i class="fas fa-home"></i> Home</a>
+            <i class="fas fa-home"></i> خانه</a>
         </li>
-        <li class="breadcrumb-item active"> Browse Listings</li>
+        <li class="breadcrumb-item active"> موارد لیست شده</li>
     </ol>
     </nav>
 </div>
@@ -54,16 +54,16 @@
                         </div>
                         <hr>
                         <div class="row py-2 text-secondary">
-                        <div class="col-6">
-                            <i class="fas fa-th-large"></i> Sqft: {{ listing.sqft}}</div>
-                        <div class="col-6">
-                            <i class="fas fa-car"></i> Garage: {{ listing.garage }}</div>
+                        <div class="col-6" dir="rtl">
+                            <i class="fas fa-th-large"></i> زیربنا: {{ listing.sqft}}</div>
+                        <div class="col-6" dir="rtl">
+                            <i class="fas fa-car"></i> گاراژ: {{ listing.garage }}</div>
                         </div>
                         <div class="row py-2 text-secondary">
-                        <div class="col-6">
-                            <i class="fas fa-bed"></i> Bedrooms: {{ listing.bedrooms }}</div>
-                        <div class="col-6">
-                            <i class="fas fa-bath"></i> Bathrooms: {{ listing.bathrooms }}</div>
+                        <div class="col-6" dir="rtl">
+                            <i class="fas fa-bed"></i> اتاق خواب: {{ listing.bedrooms }}</div>
+                        <div class="col-6" dir="rtl">
+                            <i class="fas fa-bath"></i> سرویس بهداشتی: {{ listing.bathrooms }}</div>
                         </div>
                         <hr>
                         <div class="row py-2 text-secondary">
@@ -75,14 +75,14 @@
                             <i class="fas fa-clock"></i> {{ listing.list_date | timesince }}</div>
                         </div>
                         <hr>
-                        <a href=" {% url 'listing' listing.id %} " class="btn btn-primary btn-block">More Info</a>
+                        <a href=" {% url 'listing' listing.id %} " class="btn btn-primary btn-block">اطلاعات بیشتر</a>
                     </div>
                     </div>
                 </div>
             {% endfor %}
         {% else %}
             <h1 class="col-12">
-                No listing Available
+                موردی جهت نمایش وجود ندارد!
             </h1>
         {% endif %}
     </div>

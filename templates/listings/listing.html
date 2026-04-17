@@ -24,10 +24,10 @@
     <nav>
     <ol class="breadcrumb">
         <li class="breadcrumb-item">
-        <a href=" {% url 'index' %} ">Home</a>
+        <a href=" {% url 'index' %} ">خانه</a>
         </li>
         <li class="breadcrumb-item">
-        <a href=" {% url 'listings' %} ">Listings</a>
+        <a href=" {% url 'listings' %} ">موارد لیست شده</a>
         </li>
         <li class="breadcrumb-item active">{{ listing.title }}</li>
     </ol>
@@ -39,7 +39,7 @@
 <section id="listing" class="py-4">
 <div class="container">
     {% include 'partials/_alert.html' %}
-    <a href=" {% url 'listings' %} " class="btn btn-light mb-4">Back To Listings</a>
+    <a href=" {% url 'listings' %} " class="btn btn-light mb-4">بازگشت</a>
     <div class="row">
     <div class="col-md-9">
         <!-- Home Main Image -->
@@ -93,20 +93,20 @@
         <div class="row mb-5 fields">
         <div class="col-md-6">
             <ul class="list-group list-group-flush">
-            <li class="list-group-item text-secondary">
-                <i class="fas fa-money-bill-alt"></i> Asking Price:
+            <li class="list-group-item text-secondary" >
+                <i class="fas fa-money-bill-alt"></i> قیمت:
                 <span class="float-right">${{ listing.price | intcomma }}</span>
             </li>
             <li class="list-group-item text-secondary">
-                <i class="fas fa-bed"></i> Bedrooms:
+                <i class="fas fa-bed"></i> اتاق خواب:
                 <span class="float-right">{{ listing.bedrooms }}</span>
             </li>
             <li class="list-group-item text-secondary">
-                <i class="fas fa-bath"></i> Bathrooms:
+                <i class="fas fa-bath"></i> سرویس بهداشتی:
                 <span class="float-right">{{ listing.bathrooms }}</span>
             </li>
             <li class="list-group-item text-secondary">
-                <i class="fas fa-car"></i> Garage:
+                <i class="fas fa-car"></i> گاراژ:
                 <span class="float-right">{{ listing.garage }}
                 </span>
             </li>
@@ -115,20 +115,20 @@
         <div class="col-md-6">
             <ul class="list-group list-group-flush">
             <li class="list-group-item text-secondary">
-                <i class="fas fa-th-large"></i> Square Feet:
+                <i class="fas fa-th-large"></i> زیربنا:
                 <span class="float-right">{{ listing.sqft }}</span>
             </li>
             <li class="list-group-item text-secondary">
-                <i class="fas fa-square"></i> Lot Size:
+                <i class="fas fa-square"></i> مساحت:
                 <span class="float-right">{{ listing.lot_size }} Acres
                 </span>
             </li>
             <li class="list-group-item text-secondary">
-                <i class="fas fa-calendar"></i> Listing Date:
+                <i class="fas fa-calendar"></i> تاریخِ ثبت:
                 <span class="float-right">{{ listing.list_date | date }}</span>
             </li>
             <li class="list-group-item text-secondary">
-                <i class="fas fa-bed"></i> Realtor:
+                <i class="fas fa-bed"></i> مشاورِ ملک:
                 <span class="float-right">{{ listing.realtor }}
                 </span>
             </li>
@@ -149,11 +149,11 @@
         <div class="card mb-3">
         <img class="card-img-top" src=" {{ listing.realtor.photo.url }} " alt="{{ listing.realtor.name }} photo">
         <div class="card-body">
-            <h5 class="card-title">Property Realtor</h5>
+            <h5 class="card-title">مشاورِ ملک</h5>
             <h6 class="text-secondary">{{ listing.realtor }}</h6>
         </div>
         </div>
-        <button class="btn-primary btn-block btn-lg" data-toggle="modal" data-target="#inquiryModal">Make An Inquiry</button>
+        <button class="btn-primary btn-block btn-lg" data-toggle="modal" data-target="#inquiryModal">ثبت درخواست</button>
     </div>
     </div>
 </div>
@@ -164,7 +164,7 @@
 <div class="modal-dialog">
     <div class="modal-content">
     <div class="modal-header">
-        <h5 class="modal-title" id="inquiryModalLabel">Make An Inquiry</h5>
+        <h5 class="modal-title" id="inquiryModalLabel">فرم ثبتِ درخواست</h5>
         <button type="button" class="close" data-dismiss="modal">
         <span>&times;</span>
         </button>
@@ -184,27 +184,27 @@
             
             <div class="form-group">
                 <!-- just for showing and not used in view, because of MultiValueDictKeyError, idk why... -->
-                <label for="property_name" class="col-form-label">Property:</label>
+                <label for="property_name" class="col-form-label">آدرسِ ملک:</label>
                 <input type="text" name="listing" class="form-control" value="{{ listing.title }}" disabled>
             </div>
             <div class="form-group">
-                <label for="name" class="col-form-label">Name:</label>
+                <label for="name" class="col-form-label">نام:</label>
                 <input type="text" name="name" {% if user.is_authenticated %} value="{{ user.first_name }} {{ user.last_name }}" {% endif %} class="form-control" required>
             </div>
             <div class="form-group">
-                <label for="email" class="col-form-label">Email:</label>
+                <label for="email" class="col-form-label">ایمیل:</label>
                 <input type="email" name="email" class="form-control" {% if user.is_authenticated %} value="{{ user.email }}" {% endif %} required>
             </div>
             <div class="form-group">
-                <label for="phone" class="col-form-label">Phone:</label>
+                <label for="phone" class="col-form-label">شمارۀ تماس:</label>
                 <input type="text" name="phone" class="form-control">
             </div>
             <div class="form-group">
-                <label for="message" class="col-form-label">Message:</label>
+                <label for="message" class="col-form-label">پیام:</label>
                 <textarea name="message" class="form-control"></textarea>
             </div>
             <hr>
-            <input type="submit" value="Send" class="btn btn-block btn-secondary">
+            <input type="submit" value="ارسال" class="btn btn-block btn-secondary">
         </form>
     </div>
     </div>

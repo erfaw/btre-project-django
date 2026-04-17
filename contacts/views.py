@@ -20,7 +20,7 @@ def contact(request):
         if request.user.is_authenticated:
             has_contacted = Contact.objects.filter(listing_id= listing_id, user_id= user_id).exists()
             if has_contacted:
-                messages.error(request, 'You have already made an inquiry for this listing', 'danger')
+                messages.error(request, 'شما پیش از این برای این ملک درخواست ثبت کرده اید', 'danger')
                 return redirect('listing', listing_id=listing_id )
 
         listing= Listing.objects.get(pk= listing_id)
@@ -43,5 +43,5 @@ def contact(request):
         #     fail_silently= False
         # )
 
-        messages.success(request, 'Your request has been submitted, a realtor will get back to you soon')
+        messages.success(request, 'درخواست شما ثبت شد. مشاورانِ ما در اسرع وقت با شما تماس میگیرند')
         return redirect('listing', listing_id=listing_id ) 
