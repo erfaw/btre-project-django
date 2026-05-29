@@ -1,6 +1,7 @@
 # Real Estate Web Application
 A web application built with `Django` framework to learn through the Udemy course [`Udemy – Python Django Dev To Deployment - Brad Traversy`](https://www.udemy.com/course/python-django-dev-to-deployment/).
 
+| [Overview](https://github.com/erfaw/btre-project-django#overview) | [How to Run](https://github.com/erfaw/btre-project-django#-how-to-run) | [ER-Diagram](https://github.com/erfaw/btre-project-django#-er-diagram) | [What I Learned](https://github.com/erfaw/btre-project-django#-what-i-learned) |
 
 ## Overview
 
@@ -13,7 +14,7 @@ A web application built with `Django` framework to learn through the Udemy cours
 
 2. Clone the repository: 
     ```
-    git clone https://github.com/erfaw/drf-ecommerce
+    git clone https://github.com/erfaw/btre-project-django
     ```
 
 3. Make Virtual Environment: 
