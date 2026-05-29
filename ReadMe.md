@@ -1,7 +1,12 @@
 # Real Estate Web Application
 A web application built with `Django` framework to learn through the Udemy course [`Udemy – Python Django Dev To Deployment - Brad Traversy`](https://www.udemy.com/course/python-django-dev-to-deployment/).
 
-| [Overview](https://github.com/erfaw/btre-project-django#overview) | [How to Run](https://github.com/erfaw/btre-project-django#how-to-run) | [ER-Diagram](https://github.com/erfaw/btre-project-django#er-diagram) | [What I Learned](https://github.com/erfaw/btre-project-django#what-i-learned) |
+| [Overview](https://github.com/erfaw/btre-project-django#overview) 
+| [How to Run](https://github.com/erfaw/btre-project-django#how-to-run) 
+| [ER-Diagram](https://github.com/erfaw/btre-project-django#er-diagram) 
+| [What I Learned](https://github.com/erfaw/btre-project-django#what-i-learned) 
+| [Screen Shots](https://github.com/erfaw/btre-project-django#screen-shots) 
+|
 
 ## Overview
 This project is a Django-based real estate web application built for a fictional company called BT Real Estate.
@@ -74,3 +79,5 @@ The application includes a fully functional admin area that allows managing list
 * Managing **relational databases** with `Django ORM`
 * Creating and managing **virtual environments**
 * Structuring larger Django projects more **professionally**
+
+## Screen Shots
