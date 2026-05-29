@@ -24,7 +24,7 @@ The application includes a fully functional admin area that allows managing list
             <img src="./assets/er-diagram/er-diagram-dark.jpg" width=100%>
         </td>
         <td>
-            <p align="justify">
+            <p>
                 The application is designed around a relational database structure for managing property listings, realtors, user inquiries, and administrative controls.
                 Django ORM was used to model relationships between entities and simplify database operations throughout the project.
             </p>
