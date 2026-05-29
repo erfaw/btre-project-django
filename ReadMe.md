@@ -81,3 +81,56 @@ The application includes a fully functional admin area that allows managing list
 * Structuring larger Django projects more **professionally**
 
 ## Screen Shots
+<table>
+    <tr>
+        <th>Home</th>
+        <th>About</th>
+    </tr>
+    <th>
+        <img src="./assets/ui-screen-shots/Home-page_1.png" alt="home page screen shot">
+        <img src="./assets/ui-screen-shots/Home-page_2.png" alt="home page screen shot">
+    </th>
+    <th>
+        <img src="./assets/ui-screen-shots/About-page_1.png" alt="about page screen shot">
+        <img src="./assets/ui-screen-shots/About-page_2.png" alt="about page screen shot">
+    </th>
+</table>
+<table>
+    <tr>
+        <th>Login</th>
+        <th>Register</th>
+    </tr>
+    <th>
+        <img src="./assets/ui-screen-shots/Login-page.png" alt="login page screen shot">
+    </th>
+    <th>
+        <img src="./assets/ui-screen-shots/Register-page.png" alt="register page screen shot">
+    </th>
+</table>
+<table>
+    <tr>
+        <th>Featured Listings</th>
+        <th>Sample Listing</th>
+    </tr>
+    <th>
+        <img src="./assets/ui-screen-shots/Featured-listings-page_1.png" alt="featured listings screen shot">
+        <img src="./assets/ui-screen-shots/Featured-listings-page_2.png" alt="featured listings screen shot">
+    </th>
+    <th>
+        <img src="./assets/ui-screen-shots/Sample-listing-page_1.png" alt="sample listing page screen shot">
+        <img src="./assets/ui-screen-shots/Sample-listing-page_2.png" alt="sample listing page screen shot">
+    </th>
+</table>
+<table>
+    <tr>
+        <th>Admin area</th>
+        <th>Dashboard</th>
+    </tr>
+    <th width=50%>
+        <img src="./assets/ui-screen-shots/Admin-area-page_1.png" alt="admin area page screen shot">
+        <img src="./assets/ui-screen-shots/Admin-area-page_2.png" alt="admin area page screen shot">
+    </th>
+    <th>
+        <img src="./assets/ui-screen-shots/Sample-listing-page_1.png" alt="sample listing page screen shot">
+    </th>
+</table>
