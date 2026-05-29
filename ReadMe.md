@@ -1,13 +1,37 @@
 # Real Estate Web Application
 A web application built with `Django` framework to learn through the Udemy course [`Udemy – Python Django Dev To Deployment - Brad Traversy`](https://www.udemy.com/course/python-django-dev-to-deployment/).
 
-| [Overview](https://github.com/erfaw/btre-project-django#overview) | [How to Run](https://github.com/erfaw/btre-project-django#-how-to-run) | [ER-Diagram](https://github.com/erfaw/btre-project-django#-er-diagram) | [What I Learned](https://github.com/erfaw/btre-project-django#-what-i-learned) |
+| [Overview](https://github.com/erfaw/btre-project-django#overview) | [How to Run](https://github.com/erfaw/btre-project-django#how-to-run) | [ER-Diagram](https://github.com/erfaw/btre-project-django#er-diagram) | [What I Learned](https://github.com/erfaw/btre-project-django#what-i-learned) |
 
 ## Overview
+This project is a Django-based real estate web application built for a fictional company called BT Real Estate.
+The front-end template was **pre-designed** and customized based on the project's requirements.
+The application includes a fully functional admin area that allows managing listings, publishing or unpublishing properties, and controlling various sections of the website.
 
 ### Key Technologies Used
+* Django
+* SQLite
+* Django Admin Panel
+* HTML / CSS / Bootstrap
+* Jinja-like Django Template Engine
+* Python Virtual Environment (venv)
+
 
 ### ER-Diagram
+<table>
+    <tr>
+        <td width="70%">
+            <img src="./assets/er-diagram/er-diagram-dark.jpg" width=100%>
+        </td>
+        <td>
+            <p align="justify">
+                The application is designed around a relational database structure for managing property listings, realtors, user inquiries, and administrative controls.
+                Django ORM was used to model relationships between entities and simplify database operations throughout the project.
+            </p>
+        </td>
+    </tr>
+</table>
+
 
 ## How to Run
 1. Ensure you have Python installed.
@@ -43,3 +67,10 @@ A web application built with `Django` framework to learn through the Udemy cours
     ```
 
 ## What I Learned
+* Building **full-stack web applications** using `Django`
+* Working with Django `Models`, `Views`, `URLs`, and `Templates`
+* Using `Django Admin` for **content and listing management**
+* Handling `static files`, `template inheritance`, and `reusable components`
+* Managing **relational databases** with `Django ORM`
+* Creating and managing **virtual environments**
+* Structuring larger Django projects more **professionally**
